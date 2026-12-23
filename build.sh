@@ -17,7 +17,8 @@ if [ ! -x "$SDK/cmdline-tools/latest/bin/sdkmanager" ]; then
   mv /tmp/android-cmdline-tools/cmdline-tools/* "$SDK/cmdline-tools/latest/"
 fi
 export PATH="$SDK/cmdline-tools/latest/bin:$SDK/platform-tools:$PATH"
-yes | sdkmanager --sdk_root="$SDK" "platform-tools" "platforms;android-${PLATFORM}" "build-tools;${BUILD_TOOLS}" "ndk;${NDKV}" >/dev/null
+yes | sdkmanager --sdk_root="$SDK" --licenses >/dev/null 2>&1 || true
+sdkmanager --sdk_root="$SDK" "platform-tools" "platforms;android-${PLATFORM}" "build-tools;${BUILD_TOOLS}" "ndk;${NDKV}"
 
 if [ ! -d "$ROOT/raylib-5.5" ]; then
   curl -fsSL https://github.com/raysan5/raylib/archive/refs/tags/5.5.tar.gz | tar -xz -C "$ROOT"
